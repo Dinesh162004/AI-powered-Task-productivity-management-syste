@@ -9,10 +9,15 @@ import taskRoutes from './routes/taskRoutes.js';
 
 const app = express();
 
+const allowedOrigins = env.clientOrigin
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.clientOrigin.split(',').map((o) => o.trim()),
+    origin: allowedOrigins,
     credentials: true,
   })
 );

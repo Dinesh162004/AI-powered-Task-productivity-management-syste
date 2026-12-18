@@ -4,6 +4,10 @@ A full-stack, responsive task and productivity management web application built 
 
 > The original static prototype files are preserved in `todolist-main/` for reference.
 
+## Live Deployment
+- **Frontend (Vercel)**: https://ai-powered-task-productivity-manage-psi.vercel.app
+- **Backend API (Render)**: https://ai-powered-task-productivity-management-k8yr.onrender.com (Health check: `/api/health`)
+
 ---
 
 ## Features
@@ -140,6 +144,17 @@ Build the React frontend for production:
 ```bash
 npm run build
 ```
+
+### 5. Production Deployment (Render + Vercel)
+- **Backend (`server/`) on Render**:
+  - Root Directory: `server`
+  - Build Command: `npm install`
+  - Start Command: `npm start`
+  - Environment Variables: `NODE_ENV=production`, `MONGO_URI=<atlas-uri>`, `USE_IN_MEMORY_DB=false`, `JWT_SECRET=<strong-secret>`, `CLIENT_ORIGIN=https://ai-powered-task-productivity-manage-psi.vercel.app`, `AI_PROVIDER=mock` (or `openai`/`gemini` with `AI_API_KEY`)
+- **Frontend (`client/`) on Vercel**:
+  - Root Directory: `client`
+  - Framework Preset: `Vite` (`npm run build`, output `dist`)
+  - Environment Variable: `VITE_API_URL=https://ai-powered-task-productivity-management-k8yr.onrender.com/api` (also configured in `client/.env.production`)
 
 ---
 
